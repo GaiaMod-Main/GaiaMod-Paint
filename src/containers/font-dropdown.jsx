@@ -31,6 +31,8 @@ class FontDropdown extends React.Component {
             'handleChangeFontScratch',
             'handleChangeFontArchivo',
             'handleChangeFontArchivoBlack',
+            'handleChangeFontMinecraft',
+            'handleChangeFontMinecraftBold',
             'handleChangeFontChinese',
             'handleChangeFontJapanese',
             'handleChangeFontKorean',
@@ -261,6 +263,16 @@ class FontDropdown extends React.Component {
             this.props.changeFont(Fonts.ARCHIVOBLACK);
         }
     }
+	 handleChangeFontMinecraft() {
+        if (this.dropDown.isOpen()) {
+            this.props.changeFont(Fonts.MINECRAFT);
+        }
+    }
+    handleChangeFontMinecraftBold() {
+        if (this.dropDown.isOpen()) {
+            this.props.changeFont(Fonts.MINECRAFT_BOLD);
+        }
+    }
     handleChangeFontScratch() {
         if (this.dropDown.isOpen()) {
             this.props.changeFont(Fonts.SCRATCH);
@@ -385,6 +397,8 @@ class FontDropdown extends React.Component {
                 onHoverArcade={this.handleChangeFontArcade}
                 onHoverArchivo={this.handleChangeFontArchivo}
                 onHoverArchivoBlack={this.handleChangeFontArchivoBlack}
+				onHoverMinecraft={this.handleChangeFontMinecraft}
+                onHoverMinecraftBold={this.handleChangeFontMinecraftBold}
                 onHoverScratch={this.handleChangeFontScratch}
                 onHoverSansSerif={this.handleChangeFontSansSerif}
                 onHoverSerif={this.handleChangeFontSerif}

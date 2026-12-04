@@ -74,6 +74,7 @@ import bitOvalIcon from '../bit-oval-mode/oval.svg';
 import bitRectIcon from '../bit-rect-mode/rectangle.svg';
 import bitOvalOutlinedIcon from '../bit-oval-mode/oval-outlined.svg';
 import bitRectOutlinedIcon from '../bit-rect-mode/rectangle-outlined.svg';
+import vectorizeIcon from './icons/vectorize.svg';
 
 const LiveInput = LiveInputHOC(Input);
 const ModeToolsComponent = props => {
@@ -844,6 +845,13 @@ const ModeToolsComponent = props => {
                             onClick={props.onTextAlignRight}
                         />
                     </InputGroup>
+					<InputGroup className={classNames(styles.modDashedBorder, styles.modLabeledIconHeight)}>
+                        {isBitmap(props.format) && (<LabeledIconButton
+                            imgSrc={vectorizeIcon}
+                            title={'Vectorize'}
+                            onClick={props.onTextVectorize}
+                        />)}
+                    </InputGroup>
                 </div>
             );
         case Modes.BIT_RECT:
@@ -947,6 +955,7 @@ ModeToolsComponent.propTypes = {
     onPasteFromClipboard: PropTypes.func.isRequired,
     onPointPoints: PropTypes.func.isRequired,
     onUpdateImage: PropTypes.func.isRequired,
+	onTextVectorize: PropTypes.func.isRequired,
 
     onMergeShape: PropTypes.func.isRequired,
     onMaskShape: PropTypes.func.isRequired,

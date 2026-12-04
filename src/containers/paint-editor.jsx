@@ -183,6 +183,9 @@ class PaintEditor extends React.Component {
             case Modes.BIT_SELECT:
                 this.props.changeMode(Modes.SELECT);
                 break;
+			case Modes.BIT_PAN:
+                this.props.changeMode(Modes.PAN);
+                break;
             default:
                 log.error(`Mode not handled: ${this.props.mode}`);
                 this.props.changeMode(Modes.BRUSH);
@@ -220,6 +223,9 @@ class PaintEditor extends React.Component {
                 /* falls through */
             case Modes.SELECT:
                 this.props.changeMode(Modes.BIT_SELECT);
+                break;
+			case Modes.PAN:
+                this.props.changeMode(Modes.BIT_PAN);
                 break;
             default:
                 log.error(`Mode not handled: ${this.props.mode}`);

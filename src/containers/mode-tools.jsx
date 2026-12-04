@@ -39,6 +39,7 @@ class ModeTools extends React.Component {
             'handleDelete',
             'handlePasteFromClipboard',
             'handlePointPoints',
+            'handleTextVectorize',
             'handleMergeShape',
             'handleMaskShape',
             'handleSubtractShape',
@@ -291,7 +292,7 @@ class ModeTools extends React.Component {
         }
     }
 
-    /*
+     /*
         utility funcs for 'handleMergeShape'
         convert text nodes to paths to allow merging
     */
@@ -320,7 +321,7 @@ class ModeTools extends React.Component {
         }
     }
 
-    convertText2Path (textNode) {
+    convertText2Path (textNode, fillColor) {
         const fontURL = this.extractFontURL(textNode.font);
         return new Promise((resolve) => {
             opentype.load(fontURL, (err, font) => {
@@ -336,11 +337,25 @@ class ModeTools extends React.Component {
                 ).toPathData();
 
                 const compound = new paper.CompoundPath(pathData);
-                compound.fillColor = this.fillColor || "black";
+                compound.fillColor = fillColor || this.fillColor || "black";
                 compound.matrix = textNode.matrix.clone();
                 resolve(compound);
             });
         });
+    }
+
+    async handleTextVectorize () {
+        const selectedItems = getSelectedRootItems();
+
+        for (let i = 0; i < selectedItems.length; i++) {
+            if (selectedItems[i].className === "PointText") {
+                const path = await this.convertText2Path(selectedItems[i], selectedItems[i].fillColor);
+                if (path) selectedItems[i] = path;
+                setItemSelection(selectedItems[i], true);
+            }
+        }
+
+        this.props.onUpdateImage();
     }
 
     async handleMergeShape (event, operation = "unite") {
@@ -511,7 +526,7 @@ class ModeTools extends React.Component {
                 onMiterLineJoin={this.handleMiterLineJoin}
                 onRoundLineJoin={this.handleRoundLineJoin}
                 onBevelLineJoin={this.handleBevelLineJoin}
-
+				onTextVectorize={this.handleTextVectorize}
                 onMergeShape={this.handleMergeShape}
                 onMaskShape={this.handleMaskShape}
                 onSubtractShape={this.handleSubtractShape}
